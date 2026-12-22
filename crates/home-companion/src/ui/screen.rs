@@ -1276,6 +1276,8 @@ pub struct UiOptions {
     pub language: String,
     /// Simulator: the sample weather is shown while Home Assistant gives none.
     pub sample_weather: bool,
+    /// The temperatures in °F at the start (`[weather] fahrenheit`); Home Assistant's unit wins.
+    pub fahrenheit: bool,
     pub demo: Option<Demo>,
     pub screen: ScreenOptions,
     /// Where the conversations and the settings are kept (None: nowhere, as in `--state`).
@@ -2281,6 +2283,7 @@ impl<S: Screen> Ui<S> {
         screen.set_notifications_hidden(false);
         let now = Instant::now();
         let demo = opts.demo.is_some();
+        let fahrenheit = opts.fahrenheit;
         let animated = opts.screen.animations && !demo;
         // The loading animation first, then what the home needs, then the states.
         let mut wanted: Vec<Animation> = Vec::new();
@@ -2479,7 +2482,7 @@ impl<S: Screen> Ui<S> {
             widget_quotes: RefCell::new(widget_quotes),
             widget_currency: RefCell::new(widget_currency),
             widget_cities: RefCell::new(widget_cities),
-            fahrenheit: Cell::new(false),
+            fahrenheit: Cell::new(fahrenheit),
             city_weather: RefCell::new(Vec::new()),
             feeds: RefCell::new(feeds),
             feeds_rev: Cell::new(0),
@@ -9474,6 +9477,7 @@ mod tests {
             locales: locale::repo_locales(),
             language: locale::DEFAULT.into(),
             sample_weather: false,
+            fahrenheit: false,
             demo: None,
             screen: ScreenOptions {
                 animations: false,
@@ -10039,6 +10043,7 @@ mod tests {
             locales: locale::repo_locales(),
             language: "en".into(),
             sample_weather: false,
+            fahrenheit: false,
             demo: None,
             screen: ScreenOptions {
                 animations: false,
@@ -10851,6 +10856,7 @@ mod tests {
             locales: locale::repo_locales(),
             language: locale::DEFAULT.into(),
             sample_weather: false,
+            fahrenheit: false,
             demo: None,
             screen: ScreenOptions {
                 animations: false,
@@ -10906,6 +10912,7 @@ mod tests {
             locales: locale::repo_locales(),
             language: locale::DEFAULT.into(),
             sample_weather: false,
+            fahrenheit: false,
             demo: None,
             screen: ScreenOptions {
                 animations: false,

@@ -103,6 +103,8 @@ pub struct ListsCfg {
 pub struct WeatherCfg {
     /// A `weather.*` entity of Home Assistant; "" = no weather.
     pub entity: String,
+    /// The temperatures in °F until Home Assistant's weather gives its own unit.
+    pub fahrenheit: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -489,6 +491,7 @@ impl Default for WeatherCfg {
     fn default() -> Self {
         WeatherCfg {
             entity: "weather.home".into(),
+            fahrenheit: false,
         }
     }
 }
@@ -1074,6 +1077,16 @@ mod tests {
         assert_eq!(back.conversation.follow_up_seconds, 6.0);
         assert_eq!(back.screen.idle_brightness, 600);
         assert_eq!(back.screen.active_brightness, 4095);
+    }
+
+    #[test]
+    fn weather_in_fahrenheit() {
+        let d = tmp("fahrenheit");
+        let (c, _) = load(Some(&write(&d, "version = 1\n")), false).unwrap();
+        assert!(!c.weather.fahrenheit, "Celsius unless asked");
+        let p = write(&d, "version = 1\n[weather]\nfahrenheit = true\n");
+        let (c, _) = load(Some(&p), false).unwrap();
+        assert!(c.weather.fahrenheit);
     }
 
     #[test]

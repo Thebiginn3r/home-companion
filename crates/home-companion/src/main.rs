@@ -206,6 +206,7 @@ fn run(a: &args::Args, cfg: Config, first: home_companion::settings::FirstStart)
         // The simulator shows the sample weather unless Home Assistant gives the real one.
         sample_weather: kind == Kind::Window
             && weather_config(a, &cfg, std::sync::Arc::new(cfg.ha_auth())).is_none(),
+        fahrenheit: cfg.weather.fahrenheit,
         demo,
         screen: ScreenOptions {
             backlight: cfg.screen.backlight.clone(),
